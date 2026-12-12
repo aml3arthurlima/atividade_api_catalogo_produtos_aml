@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --roxo: #220b38;
+  --roxo-escuro: #100a14;
+  --lilas: #08006b;
+  --fundo: #faf7ff;
+  --branco: #ffffff;
+  --texto: #080266;
+  --borda: #eadcf7;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.topo {
+  padding: 32px 0;
+  background: linear-gradient(120deg, #0112a7, #0541e7, #220bf1);
+  color: white;
+}
+
+.topo h1 {
+  margin: 0 0 8px;
+  font-size: 29px;
+}
+
+.topo p {
+  margin: 0;
+  color: #f3f3f3;
+}
+
+.filtros {
+  margin: 26px 0 18px;
+  padding: 20px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #6b21a80d;
+}
+
+.busca {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+input, select, button {
+  min-height: 42px;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  font: inherit;
+}
+
+input, select {
+  width: 100%;
+  padding: 9px 11px;
+  background: white;
+  color: var(--texto);
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--lilas);
+  border-color: var(--roxo);
+}
+
+button {
+  padding: 9px 17px;
+  border: none;
+  background: var(--roxo);
+  color: white;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: var(--roxo-escuro);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background: #d8c9e5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.botao-secundario {
+  background: #f1e7fb;
+  color: var(--roxo-escuro);
+}
+
+.botao-secundario:hover {
+  background: #e7d5fa;
+  color: var(--roxo-escuro);
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--roxo-escuro);
+}
+
+.mensagem {
+  min-height: 22px;
+  color: var(--roxo-escuro);
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.produto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  padding: 15px;
+  background: white;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #6b21a80d;
+  transition: .2s;
+}
+
+.produto:hover {
+  transform: translateY(-4px);
+  border-color: var(--lilas);
+  box-shadow: 0 8px 20px #6b21a81a;
+}
+
+.produto img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.produto h2 {
+  margin: 4px 0 8px;
+  font-size: 16px;
+  color: var(--roxo-escuro);
+}
+
+.produto .categoria-produto {
+  color: #1091e7;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.produto .descricao {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 54px;
+  color: #1246d3;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.produto .preco {
+  margin: 10px 0 4px;
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.produto .estoque {
+  margin: 0 0 12px;
+  color: #0795e7;
+  font-size: 12px;
+}
+
+.produto button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 28px 0 36px;
+}
+
+#infoPagina {
+  color: var(--roxo-escuro);
+  font-weight: bold;
+}
+
+footer {
+  padding: 20px;
+  background: #f0e5fa;
+  color: #795493;
+  text-align: center;
+  font-size: 13px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 850px) {
+  .grade-produtos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .busca {
+    flex-wrap: wrap;
+  }
+
+  .busca input {
+    flex-basis: 100%;
+  }
+
+  .controles,
+  .grade-produtos {
+    grid-template-columns: 1fr;
+  }
+
+  .paginacao {
+    gap: 10px;
+  }
+}

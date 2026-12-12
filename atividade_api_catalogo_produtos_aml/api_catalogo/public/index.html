@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Produtos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Catálogo de produtos</h1>
+      <p>Pesquise, filtre e organize produtos.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filtros" aria-label="Filtros de produtos">
+      <form id="formBusca" class="busca">
+        <label class="sr-only" for="campoBusca">Pesquisar produto</label>
+        <input id="campoBusca" type="search" placeholder="Pesquisar pelo nome...">
+        <button type="submit">Buscar</button>
+        <button type="button" id="limparBusca" class="botao-secundario">Limpar</button>
+      </form>
+
+      <div class="controles">
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="ordenarPor">Ordenar por</label>
+          <select id="ordenarPor">
+            <option value="">Padrão</option>
+            <option value="titulo">Título</option>
+            <option value="preco">Preço</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="ordem">Ordem</label>
+          <select id="ordem">
+            <option value="asc">Crescente</option>
+            <option value="desc">Decrescente</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="limite">Produtos por página</label>
+          <select id="limite">
+            <option value="4">4</option>
+            <option value="8" selected>8</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <p id="mensagem" class="mensagem" role="status">Carregando produtos...</p>
+
+    <section id="listaProdutos" class="grade-produtos" aria-label="Lista de produtos"></section>
+
+    <nav class="paginacao" aria-label="Paginação">
+      <button id="anterior" class="botao-secundario" type="button">Anterior</button>
+      <span id="infoPagina">Página 1</span>
+      <button id="proxima" type="button">Próxima</button>
+    </nav>
+  </main>
+
+  <footer>
+    <p>Projeto Prático 2 — Consumo de API externa</p>
+  </footer>
+</body>
+</html>
